@@ -1,0 +1,60 @@
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=2 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+
+    tab name="QKD EC-PA Baseline" {
+        pane split_direction="vertical" {
+
+            pane split_direction="horizontal" {
+                pane name="Sim Alice" {
+                    command "bash"
+                    args "-c" "hw_sim/target/release/simulator --config-path hw_sim/config_files/alice/hw_sim_config.json"
+                }
+
+                pane name="Sim Bob" {
+                    command "bash"
+                    args "-c" "sleep 1; hw_sim/target/release/simulator --config-path hw_sim/config_files/bob/hw_sim_config.json"
+                }
+            }
+
+            pane split_direction="horizontal" {
+                pane name="GC Alice" {
+                    command "bash"
+                    args "-c" "sleep 2; kiwi_hw_control/gc/target/release/alice -c hw_sim/config_files/alice/gc_config.json"
+                }
+
+                pane name="GC Bob" {
+                    command "bash"
+                    args "-c" "sleep 3; kiwi_hw_control/gc/target/release/bob -c hw_sim/config_files/bob/gc_config.json"
+                }
+            }
+
+            pane split_direction="horizontal" {
+                pane name="QDS Charlie" {
+                    cwd "applications_on_qline/Q_digital_signatures"
+                    command "bash"
+                    args "-c" "sleep 4; ../../.venv/bin/python -m sequence_based_QDS.Charlie"
+                }
+
+                pane name="QDS Bob" {
+                    cwd "applications_on_qline/Q_digital_signatures"
+                    command "bash"
+                    args "-c" "sleep 5; ../../.venv/bin/python -m sequence_based_QDS.Bob"
+                }
+
+                pane name="QDS Alice" {
+                    cwd "applications_on_qline/Q_digital_signatures"
+                    command "bash"
+                    args "-c" "sleep 6; ../../.venv/bin/python -m sequence_based_QDS.Alice -q 0.05"
+                }
+            }
+        }
+    }
+}

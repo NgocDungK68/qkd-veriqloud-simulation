@@ -39,3 +39,7 @@ zellij --layout demo-layout.kdl
 description = "Launch the QBER demo in Zellij"
 depends = ["setup"]
 run = "zellij --layout qber-layout.kdl"
+
+[tasks.qkd_baseline]
+description = "Run QKD-only EC/PA post-processing baseline"
+run = "./run_qkd_baseline.sh"
